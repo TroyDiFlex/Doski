@@ -4,7 +4,7 @@
 
 Начните с названий задач и трёх колонок. По мере необходимости добавляйте этапы, настраивайте цвета и сроки, назначайте исполнителей. Для каждой доски можно выбрать свой порядок работы.
 
-[English](#english) · [Пример настроенной доски](#3-настроить-доску-под-проект) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
+[English](#english) · [Пример настроенной доски](#2-настроить-доску-под-проект) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
 
 ## От личных дел до нескольких проектов
 
@@ -16,17 +16,17 @@
 
 Чтобы выбрать цвет, нажмите **⋯** в заголовке колонки. Чтобы добавить задачу, введите название и нажмите Enter. Сроки и теги можно пропустить.
 
-### 2. Разобрать одну задачу по шагам
-
-В режиме **Список** открываем задачу "Выбрать тропу к маяку". Два шага из трёх уже выполнены. Максу осталось проверить время отлива. Справа видны напоминание и комментарий о последнем автобусе.
-
-![Список дел с этапами маршрута и открытой панелью задачи справа](images/ru/list-dark-glow.png)
-
-### 3. Настроить доску под проект
+### 2. Настроить доску под проект
 
 После поездки делаем путеводитель. Для редакции добавили колонку "На проверке", выбрали цвета колонок и тегов, распределили задачи между Аней и Максом. Чтобы показать иллюстрацию прямо на карточке, прикрепите изображение и выключите **Компактные карточки**.
 
 ![Доска путеводителя с обложками, цветными тегами, исполнителями и прогрессом работы над картой](images/ru/studio.png)
+
+### 3. Разобрать одну задачу по шагам
+
+В режиме **Список** открываем задачу "Выбрать тропу к маяку". Два шага из трёх уже выполнены. Максу осталось проверить время отлива. Справа видны напоминание и комментарий о последнем автобусе.
+
+![Список дел с этапами маршрута и открытой панелью задачи справа](images/ru/list-dark-glow.png)
 
 ### 4. Собрать сроки с нескольких досок
 
@@ -100,7 +100,7 @@
 
 Start with task names and three columns. Add checklists, colors, deadlines and assignees as you need them. Each board can follow its own workflow.
 
-[Русский](#doski) · [Custom board example](#3-tailor-the-board-to-a-project) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
+[Русский](#doski) · [Custom board example](#2-tailor-the-board-to-a-project) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
 
 ### From a personal checklist to multiple projects
 
@@ -112,17 +112,17 @@ Each column can glow in a color of your choice. For this seaside trip, we chose 
 
 Click **⋯** in a column header to pick its color. To add a task, type a title and press Enter. Dates and tags are optional.
 
-#### 2. Break down a task
-
-In **List** view, we can see that two steps of "Plan the lighthouse walk" are complete. Max still needs to check the tide times. The panel on the right shows a reminder and a comment about the last bus.
-
-![List view with the route checklist and the selected task's details on the right](images/en/list-dark-glow.png)
-
-#### 3. Tailor the board to a project
+#### 2. Tailor the board to a project
 
 Back from the trip, we're making a coastal guide. We added an "In review" column, chose colors for columns and tags, and assigned tasks to Anna and Max. To show artwork on a card, attach an image and turn off **Compact cards**.
 
 ![Coastal guide board with illustrated covers, colored tags, assignees and a trail map progress bar](images/en/studio.png)
+
+#### 3. Break down a task
+
+In **List** view, we can see that two steps of "Plan the lighthouse walk" are complete. Max still needs to check the tide times. The panel on the right shows a reminder and a comment about the last bus.
+
+![List view with the route checklist and the selected task's details on the right](images/en/list-dark-glow.png)
 
 #### 4. See deadlines across boards
 
