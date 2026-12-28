@@ -12,8 +12,8 @@
 !/images/ru/
 !/images/en/
 /images/*/*
-!/images/*/simple.png
-!/images/*/list.png
+!/images/*/simple-dark-glow.png
+!/images/*/list-dark-glow.png
 !/images/*/studio.png
 !/images/*/dates.png
 !/images/*/gantt.png

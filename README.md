@@ -12,7 +12,7 @@
 
 Цвет подсветки можно выбрать для каждой колонки. На доске поездки к морю планы отмечены голубым, дела в работе - янтарным, выполненные задачи - зелёным.
 
-![Тёмная доска поездки к морю с голубой, янтарной и зелёной подсветкой трёх колонок](images/ru/simple.png)
+![Тёмная доска поездки к морю с голубой, янтарной и зелёной подсветкой трёх колонок](images/ru/simple-dark-glow.png)
 
 Чтобы выбрать цвет, нажмите **⋯** в заголовке колонки. Чтобы добавить задачу, введите название и нажмите Enter. Сроки и теги можно пропустить.
 
@@ -20,7 +20,7 @@
 
 В режиме **Список** открываем задачу "Выбрать тропу к маяку". Два шага из трёх уже выполнены. Максу осталось проверить время отлива. Справа видны напоминание и комментарий о последнем автобусе.
 
-![Список дел с этапами маршрута и открытой панелью задачи справа](images/ru/list.png)
+![Список дел с этапами маршрута и открытой панелью задачи справа](images/ru/list-dark-glow.png)
 
 ### 3. Настроить доску под проект
 
@@ -108,7 +108,7 @@ Start with task names and three columns. Add checklists, colors, deadlines and a
 
 Each column can glow in a color of your choice. For this seaside trip, we chose sky blue for **To do**, amber for **In progress** and green for **Done**.
 
-![Dark seaside trip board with blue, amber and green highlights along the tops of the columns](images/en/simple.png)
+![Dark seaside trip board with blue, amber and green highlights along the tops of the columns](images/en/simple-dark-glow.png)
 
 Click **⋯** in a column header to pick its color. To add a task, type a title and press Enter. Dates and tags are optional.
 
@@ -116,7 +116,7 @@ Click **⋯** in a column header to pick its color. To add a task, type a title 
 
 In **List** view, we can see that two steps of "Plan the lighthouse walk" are complete. Max still needs to check the tide times. The panel on the right shows a reminder and a comment about the last bus.
 
-![List view with the route checklist and the selected task's details on the right](images/en/list.png)
+![List view with the route checklist and the selected task's details on the right](images/en/list-dark-glow.png)
 
 #### 3. Tailor the board to a project
 
