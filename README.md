@@ -1,34 +1,60 @@
 # Doski
 
-Плагин для настольного Obsidian. Ведите задачи на канбан-доске, проверяйте сроки по всем проектам в списке и меняйте расписание на диаграмме Ганта. Во всех представлениях открываются одни и те же карточки.
+**Doski - минималистичный плагин для канбан-досок в настольном Obsidian.**
 
-[English](#english) · [Свежий релиз](https://github.com/TroyDiFlex/Doski/releases/latest) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
+Главная идея Doski - сделать работу с задачами простой и интуитивной, сохранив возможность настроить доску под себя.
+
+Для личного списка дел достаточно ввести название задачи и нажать Enter. Если вы ведёте несколько проектов, можно настроить этапы работы для каждой доски, назначить исполнителей и собрать ближайшие сроки на одном экране.
+
+[English](#english) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
+
+## Как выглядит Doski
+
+**Канбан** показывает, на каком этапе каждая задача и кто за неё отвечает.
 
 ![Канбан с задачами по подготовке путеводителя](images/board.png)
 
-## Установка и первая задача
-
-1. Из последнего релиза поместите `main.js`, `manifest.json` и `styles.css` в папку `.obsidian/plugins/doski/` внутри хранилища. Если изменили папку конфигурации, используйте её вместо `.obsidian`.
-2. Перезапустите Obsidian и включите Doski в разделе сторонних плагинов. При русском интерфейсе Obsidian плагин работает на русском, при остальных языках на английском. Имена досок и колонок сохраняются при смене языка.
-3. В палитре команд выберите **Doski: Открыть доски** или нажмите значок колонок на боковой ленте. Нажмите **Создать файл досок** и подтвердите. Если ожидали увидеть прежние задачи, сначала восстановите резервную копию.
-4. На доске **Основная** нажмите **Добавить задачу**. Введите `Проверить макет #печать !1 @завтра` и нажмите Enter. Появится карточка с тегом «печать», высоким приоритетом и сроком на завтра. Ctrl+Enter открывает подробности, Esc отменяет ввод.
-
-В карточку можно добавить этапы, файлы, комментарии, повтор и напоминание. В разделе **Мой профиль** задайте имя постановщика для новых задач. Звёздочка закрепляет стартовую страницу.
-
-## Как проверить сроки
-
-В разделе **По срокам** собраны задачи со всех досок. В разделе **По параметрам** можно сгруппировать их по приоритету, постановщику, исполнителю или тегу. В режиме **Гант** перетащите полосу целиком для переноса задачи или потяните за край, чтобы изменить одну из дат.
+**Диаграмма Ганта** показывает те же задачи на календаре. Перетащите полосу целиком, чтобы перенести задачу, или потяните за край, чтобы изменить только одну дату.
 
 ![Диаграмма Ганта на тех же задачах](images/gantt.png)
 
-Оба снимка сделаны в браузерном демо с кодом интерфейса плагина, вымышленными задачами и заменой значков. Тема и значки в Obsidian могут отличаться.
+*Снимки сделаны в браузерном демо с вымышленными задачами. Значки и оформление в Obsidian могут отличаться.*
+
+## Возможности
+
+- **Канбан, список и Гант.** Переключайтесь между представлениями одной доски. Изменения в карточке видны во всех трёх.
+- **Обзор проектов.** Откройте **По срокам**, чтобы увидеть ближайшие задачи со всех досок. В разделе **По параметрам** сгруппируйте их по приоритету, постановщику, исполнителю или тегу.
+- **Карточки.** Разбивайте задачу на шаги, отмечайте выполненные пункты, добавляйте комментарии и файлы.
+- **Повторы и напоминания.** Выберите дни недели для регулярных задач и укажите, когда о них напомнить.
+- **История.** Просматривайте изменения и отменяйте ошибочные правки.
+
+## Как настроить Doski под себя
+
+| Что хочется изменить | Как это сделать |
+| --- | --- |
+| Видеть свой порядок работы | Добавьте колонки, назовите их по этапам проекта и выберите цвета. |
+| Поместить на экран больше задач | Включите **Компактные карточки** в параметрах доски. |
+| Начинать день с ближайших сроков | Откройте **По срокам** и нажмите звёздочку, чтобы закрепить этот вид при запуске. |
+| Учитывать выходные и отпуск | Задайте рабочие дни и отпуск. Для нужных задач выберите повтор **По рабочему графику**. |
+| Автоматически указывать своё имя в новых карточках | Заполните **Мой профиль**. Имя появится в поле **Постановщик**. |
+
+## Установка
+
+1. Скачайте из [последнего релиза](https://github.com/TroyDiFlex/Doski/releases/latest) три файла и поместите `main.js`, `manifest.json` и `styles.css` в папку `.obsidian/plugins/doski/` внутри хранилища. Если изменили папку конфигурации, используйте её вместо `.obsidian`.
+2. Перезапустите Obsidian и включите Doski в разделе сторонних плагинов. Если язык Obsidian русский, Doski откроется на русском. В остальных случаях интерфейс будет на английском. Имена досок и колонок сохраняются при смене языка.
+
+## Быстрый старт
+
+1. В палитре команд выберите **Doski: Открыть доски** или нажмите значок колонок на боковой ленте. Нажмите **Создать файл досок** и подтвердите. Если ожидали увидеть прежние задачи, сначала восстановите резервную копию.
+2. На доске **Основная** нажмите **Добавить задачу**. Введите `Проверить макет #печать !1 @завтра` и нажмите Enter. Появится карточка с тегом "печать", высоким приоритетом и сроком на завтра. Ctrl+Enter открывает подробности, Esc отменяет ввод.
+3. Откройте карточку и добавьте два шага, например "Проверить текст" и "Согласовать обложку". Отметьте первый шаг, чтобы увидеть прогресс на доске.
 
 ## Данные и конфиденциальность
 
 - В корне хранилища находятся файл `Doski.json` с задачами, комментариями, расписанием и историей и папка `Doski attachments/` с копиями вложений. Сохраняйте их вместе. При удалении плагина они остаются. В истории могут храниться прежние значения.
 - Плагин обращается к файлам через Node.js, проверяет изменения перед записью и заменяет файл через временную копию. Пока плагин включён, он следит за файлом даже при закрытой вкладке, обновляет повторы и отметки об уведомлениях. Не редактируйте доску одновременно на разных устройствах. Автоматического объединения правок нет.
 - Имя профиля и настройки вида хранятся локально на устройстве для каждого хранилища. Напоминания работают по местному времени при открытом Obsidian. Системные уведомления могут показывать названия четырёх задач.
-- Плагин не обращается к сети, не собирает статистику, не требует оплаты и регистрации. «ИИ-агент» обозначает автора задачи. Отправки данных в ИИ нет. Сервисы синхронизации и резервного копирования могут копировать файлы хранилища.
+- Плагин не обращается к сети, не собирает статистику, не требует оплаты и регистрации. "ИИ-агент" обозначает автора задачи. Отправки данных в ИИ нет. Сервисы синхронизации и резервного копирования могут копировать файлы хранилища.
 
 Лицензия [MIT](LICENSE). Плагин разработан TroyDiFlex с помощью OpenAI Codex. Сборка и установка зависимостей не нужны. Для проверки в Node.js 20+ выполните `node tests/check.cjs` из корня репозитория.
 
@@ -36,32 +62,54 @@
 
 ## English
 
-Plan a project in Obsidian desktop. Move cards between columns, review deadlines across boards and adjust the schedule on a Gantt chart. Each view shows the same tasks.
+**Doski is a minimalist Kanban plugin for Obsidian desktop.**
 
-[Русский](#doski) · [Latest release](https://github.com/TroyDiFlex/Doski/releases/latest) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
+Doski keeps everyday task planning simple and intuitive while giving you room to tailor each board to the way you work.
+
+For a personal to-do list, type a task name and press Enter. When managing several projects, give each board its own workflow, assign tasks and review upcoming deadlines in one place.
+
+[Русский](#doski) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
+
+### A look at Doski
+
+**Kanban** shows where each task stands and who is responsible for it.
 
 ![Kanban board for a field guide with checklists, owners and deadlines](images/board.png)
 
-### Start a board
-
-1. Enable Doski and run **Doski: Open boards** from the command palette. You can also click the columns icon in the ribbon.
-2. Choose **Create boards file** and confirm. If you expected existing tasks, restore your backup before creating a new file.
-3. Open **Main** and click **Add task**. Type `Check the proofs #print !1 @tomorrow` and press Enter. The new task has the print tag, high priority and a deadline tomorrow.
-4. Open the card to add steps, comments, files, a reminder or a repeat schedule. Choose your name in **My profile** to use it on new tasks.
-
-Use **By date** to see deadlines across boards. **By field** groups cards by priority, requester, assignee or tag. Click the star to open your preferred view at startup. In quick entry, use Ctrl+Enter for details or Esc to cancel.
-
-### Adjust the schedule
-
-Switch to **Gantt** on a board. Drag a bar to move a task or drag its edge to change the date range. Use the work schedule to define recurring work and days off.
+**Gantt** places the same tasks on a timeline. Drag a bar to move a task or drag one edge to adjust its start or due date.
 
 ![Gantt view of the same field guide tasks for April](images/gantt.png)
 
 Both screenshots use the plugin's view code in a browser demo with fictional tasks and stand-in icons. Obsidian themes and icons may look different.
 
-### Install from GitHub
+### Features
+
+- **Kanban, list and Gantt views.** Edit a card once and see the change in all three views.
+- **Cross-board planning.** Choose **By date** to see upcoming deadlines across projects. Use **By field** to group tasks by priority, requester, assignee or tag.
+- **Task cards.** Break work into steps, track progress, add comments and attach files.
+- **Recurring tasks and reminders.** Pick weekdays for recurring work and set a reminder time.
+- **History.** Review changes and undo mistakes.
+
+### Customize your workspace
+
+| Goal | How to set it up |
+| --- | --- |
+| Match your workflow | Add columns, name them after your project stages and choose their colors. |
+| Fit more tasks on screen | Enable **Compact cards** in board settings. |
+| Start with upcoming deadlines | Open **By date** and click the star to open this view at startup. |
+| Account for days off and vacations | Set your working days and vacations, then choose **Work schedule** for the tasks that follow it. |
+| Use your name on new tasks | Set your name in **My profile** to fill in the requester automatically. |
+
+### Installation
 
 Use the [latest release](https://github.com/TroyDiFlex/Doski/releases/latest). Place `main.js`, `manifest.json` and `styles.css` together in `<vault>/.obsidian/plugins/doski/` (adjust for a custom configuration folder). Reload Obsidian and enable Doski under **Settings → Community plugins**. Desktop only. Uses English by default and Russian when Obsidian is set to Russian. Your own board and column names stay as written.
+
+### Quick start
+
+1. Run **Doski: Open boards** from the command palette. You can also click the columns icon in the ribbon.
+2. Choose **Create boards file** and confirm. If you expected existing tasks, restore your backup before creating a new file.
+3. Open **Main** and click **Add task**. Type `Check the proofs #print !1 @tomorrow` and press Enter. The new task has the print tag, high priority and a deadline tomorrow. Press Ctrl+Enter for details or Esc to cancel quick entry.
+4. Open the card and add two steps, such as "Check the text" and "Approve the cover". Complete the first step to see progress on the board.
 
 ### Storage and privacy
 
