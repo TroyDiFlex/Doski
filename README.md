@@ -62,9 +62,9 @@
 
 ## Установка
 
-Когда Doski появится в каталоге, [установите его через Obsidian](https://obsidian.md/help/community-plugins). Откройте **Настройки → Сторонние плагины → Обзор**, найдите **Doski** и нажмите **Установить → Включить**.
+Откройте [Doski в каталоге Obsidian](https://community.obsidian.md/plugins/doski) и нажмите **Add to Obsidian**. В настольном приложении выберите **Установить → Включить**.
 
-Пока Doski доступен на GitHub для ручной установки.
+Можно также найти **Doski** в разделе **Настройки → Сторонние плагины → Обзор**. Если установка через каталог пока недоступна, воспользуйтесь инструкцией ниже.
 
 <details>
 <summary>Установить из GitHub вручную</summary>
@@ -88,6 +88,7 @@
 - В корне хранилища находятся файл `Doski.json` с задачами, комментариями, расписанием и историей и папка `Doski attachments/` с копиями вложений. Сохраняйте их вместе. При удалении плагина они остаются. В истории могут храниться прежние значения.
 - Плагин обращается к файлам через Node.js, проверяет изменения перед записью и заменяет файл через временную копию. Пока плагин включён, он следит за файлом даже при закрытой вкладке, обновляет повторы и отметки об уведомлениях. Не редактируйте доску одновременно на разных устройствах. Автоматического объединения правок нет.
 - Имя профиля и настройки вида хранятся локально на устройстве для каждого хранилища. Напоминания работают по местному времени при открытом Obsidian. Системные уведомления могут показывать названия четырёх задач.
+- Кнопки копирования помещают в буфер обмена описание задачи или путь к файлу досок. При вставке нескольких строк в поле этапов каждая строка становится отдельным шагом.
 - Плагин не обращается к сети, не собирает статистику, не требует оплаты и регистрации. "ИИ-агент" обозначает автора задачи. Отправки данных в ИИ нет. Сервисы синхронизации и резервного копирования могут копировать файлы хранилища.
 
 Лицензия [MIT](LICENSE). Плагин разработан TroyDiFlex с помощью OpenAI Codex. Сборка и установка зависимостей не нужны. Для проверки в Node.js 20+ выполните `node tests/check.cjs` из корня репозитория.
@@ -158,9 +159,9 @@ In **Gantt**, the page layout starts on April 23, the day the seabird atlas is d
 
 ### Installation
 
-Once Doski is listed in the [Obsidian community directory](https://obsidian.md/help/community-plugins), open **Settings → Community plugins → Browse**, find **Doski**, then select **Install → Enable**.
+Open [Doski in the Obsidian community directory](https://community.obsidian.md/plugins/doski) and select **Add to Obsidian**. In the desktop app, select **Install → Enable**.
 
-For now, you can install Doski manually from GitHub.
+You can also find **Doski** under **Settings → Community plugins → Browse**. If installation through the directory is unavailable, follow the manual steps below.
 
 <details>
 <summary>Install manually from GitHub</summary>
@@ -185,6 +186,7 @@ Doski uses English by default and Russian when Obsidian is set to Russian. Your 
 - Boards, tasks, comments, schedules and change history live in `Doski.json` at the vault root. Imported files are copied to `Doski attachments/`. Back up both together. Removing the plugin leaves these files in place. History can retain previous values.
 - The plugin uses Node.js file access for local reads, conflict checks and temporary-file replacement. It watches the boards file while enabled, including when the view is closed. Recurring tasks and reminder flags can update in the background. Avoid simultaneous edits on different devices. There is no automatic merge.
 - Profile and view preferences are local to the device and vault. Reminders use local time and run while Obsidian is open. If system notifications are allowed, they can show up to four task titles.
+- The copy buttons put a task description or the path to your boards file on the clipboard. When you paste several lines into the steps field, each line becomes a separate step.
 - No account, network requests, analytics or paid services. The AI assistant label is an optional task attribution. No data is sent to an AI service. Vault sync and third-party backup tools may copy your files.
 
 ### Development
