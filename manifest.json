@@ -1,0 +1,10 @@
+{
+  "id": "doski",
+  "name": "Doski",
+  "version": "3.0.0",
+  "minAppVersion": "1.6.0",
+  "description": "Plan tasks on Kanban boards, in lists and on a Gantt chart. Track recurring work, deadlines and progress across boards.",
+  "author": "TroyDiFlex",
+  "authorUrl": "https://github.com/TroyDiFlex",
+  "isDesktopOnly": true
+}

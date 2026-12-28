@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/main.js
+!/manifest.json
+!/styles.css
+!/LICENSE
+!/README.md
+!/README.ru.md
+!/images/
+/images/*
+!/images/board.png
+!/images/gantt.png
+!/tests/
+/tests/*
+!/tests/check.cjs
