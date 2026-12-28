@@ -8,11 +8,13 @@
 
 ## От личных дел до нескольких проектов
 
-### 1. Просто записать дела
+### 1. Личная доска с подсветкой колонок
 
-Собираемся к морю. Билеты уже куплены, осталось выбрать тропу к маяку и забронировать жильё. Чтобы добавить ещё одно дело, введите название и нажмите Enter. Сроки и теги можно пропустить.
+Цвет подсветки можно выбрать для каждой колонки. На доске поездки к морю планы отмечены голубым, дела в работе - янтарным, выполненные задачи - зелёным.
 
-![Светлая доска поездки к морю с шестью задачами в колонках "В планах", "В работе" и "Готово"](images/ru/simple.png)
+![Тёмная доска поездки к морю с голубой, янтарной и зелёной подсветкой трёх колонок](images/ru/simple.png)
+
+Чтобы выбрать цвет, нажмите **⋯** в заголовке колонки. Чтобы добавить задачу, введите название и нажмите Enter. Сроки и теги можно пропустить.
 
 ### 2. Разобрать одну задачу по шагам
 
@@ -102,11 +104,13 @@ Start with task names and three columns. Add checklists, colors, deadlines and a
 
 ### From a personal checklist to multiple projects
 
-#### 1. Jot down a few tasks
+#### 1. A personal board with glowing column headers
 
-The train tickets are booked. We still need to plan the lighthouse walk and book a guesthouse. To add another task, type a title and press Enter. Dates and tags are optional.
+Each column can glow in a color of your choice. For this seaside trip, we chose sky blue for **To do**, amber for **In progress** and green for **Done**.
 
-![A light Kanban board with six tasks for a seaside trip in To do, In progress and Done](images/en/simple.png)
+![Dark seaside trip board with blue, amber and green highlights along the tops of the columns](images/en/simple.png)
+
+Click **⋯** in a column header to pick its color. To add a task, type a title and press Enter. Dates and tags are optional.
 
 #### 2. Break down a task
 
