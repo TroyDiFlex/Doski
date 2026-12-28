@@ -2,23 +2,43 @@
 
 **Doski - минималистичный плагин для канбан-досок в настольном Obsidian.**
 
-Главная идея Doski - сделать работу с задачами простой и интуитивной, сохранив возможность настроить доску под себя.
+Начните с названий задач и трёх колонок. По мере необходимости добавляйте этапы, настраивайте цвета и сроки, назначайте исполнителей. Для каждой доски можно выбрать свой порядок работы.
 
-Для личного списка дел достаточно ввести название задачи и нажать Enter. Если вы ведёте несколько проектов, можно настроить этапы работы для каждой доски, назначить исполнителей и собрать ближайшие сроки на одном экране.
+[English](#english) · [Пример настроенной доски](#3-настроить-доску-под-проект) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
 
-[English](#english) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
+## От личных дел до нескольких проектов
 
-## Как выглядит Doski
+### 1. Просто записать дела
 
-**Канбан** показывает, на каком этапе каждая задача и кто за неё отвечает.
+Собираемся к морю. Билеты уже куплены, осталось выбрать тропу к маяку и забронировать жильё. Чтобы добавить ещё одно дело, введите название и нажмите Enter. Сроки и теги можно пропустить.
 
-![Канбан с задачами по подготовке путеводителя](images/board.png)
+![Светлая доска поездки к морю с шестью задачами в колонках "В планах", "В работе" и "Готово"](images/ru/simple.png)
 
-**Диаграмма Ганта** показывает те же задачи на календаре. Перетащите полосу целиком, чтобы перенести задачу, или потяните за край, чтобы изменить только одну дату.
+### 2. Разобрать одну задачу по шагам
 
-![Диаграмма Ганта на тех же задачах](images/gantt.png)
+В режиме **Список** открываем задачу "Выбрать тропу к маяку". Два шага из трёх уже выполнены. Максу осталось проверить время отлива. Справа видны напоминание и комментарий о последнем автобусе.
 
-*Снимки сделаны в браузерном демо с вымышленными задачами. Значки и оформление в Obsidian могут отличаться.*
+![Список дел с этапами маршрута и открытой панелью задачи справа](images/ru/list.png)
+
+### 3. Настроить доску под проект
+
+После поездки делаем путеводитель. Для редакции добавили колонку "На проверке", выбрали цвета колонок и тегов, распределили задачи между Аней и Максом. Чтобы показать иллюстрацию прямо на карточке, прикрепите изображение и выключите **Компактные карточки**.
+
+![Доска путеводителя с обложками, цветными тегами, исполнителями и прогрессом работы над картой](images/ru/studio.png)
+
+### 4. Собрать сроки с нескольких досок
+
+В разделе **По срокам** собраны задачи по путеводителю, фотосъёмке и подкасту. Чтобы повторить настройку на снимке, нажмите **Добавить колонку**, назовите её "Через 2-3 дня" и укажите конец периода через 3 дня. Скройте пустые колонки и закрепите этот вид звёздочкой.
+
+![Задачи трёх проектов на сегодня, завтра и через 2-3 дня, включая повтор по рабочим дням](images/ru/dates.png)
+
+### 5. Спланировать выпуск на месяц
+
+На диаграмме **Гант** видно, что вёрстка начинается 23 апреля, когда заканчивается работа над атласом птиц. Если иллюстрации задержатся, перетащите полосу вёрстки целиком или потяните за край, чтобы изменить только одну дату.
+
+![Апрельский план путеводителя от первой прогулки до передачи макета в печать 30 апреля](images/ru/gantt.png)
+
+*Снимки сделаны в браузерном демо на коде Doski с вымышленными данными. Значки и оформление в Obsidian могут отличаться.*
 
 ## Возможности
 
@@ -40,8 +60,20 @@
 
 ## Установка
 
-1. Скачайте из [последнего релиза](https://github.com/TroyDiFlex/Doski/releases/latest) три файла и поместите `main.js`, `manifest.json` и `styles.css` в папку `.obsidian/plugins/doski/` внутри хранилища. Если изменили папку конфигурации, используйте её вместо `.obsidian`.
-2. Перезапустите Obsidian и включите Doski в разделе сторонних плагинов. Если язык Obsidian русский, Doski откроется на русском. В остальных случаях интерфейс будет на английском. Имена досок и колонок сохраняются при смене языка.
+Когда Doski появится в каталоге, [установите его через Obsidian](https://obsidian.md/help/community-plugins). Откройте **Настройки → Сторонние плагины → Обзор**, найдите **Doski** и нажмите **Установить → Включить**.
+
+Пока Doski доступен на GitHub для ручной установки.
+
+<details>
+<summary>Установить из GitHub вручную</summary>
+
+1. Скачайте из [последнего релиза](https://github.com/TroyDiFlex/Doski/releases/latest) файлы `main.js`, `manifest.json` и `styles.css`.
+2. Поместите их в папку `.obsidian/plugins/doski/` внутри хранилища. Если изменили папку конфигурации, используйте её вместо `.obsidian`.
+3. Перезапустите Obsidian и включите Doski в разделе сторонних плагинов.
+
+</details>
+
+Если язык Obsidian русский, Doski откроется на русском. В остальных случаях интерфейс будет на английском. Имена досок и колонок сохраняются при смене языка.
 
 ## Быстрый старт
 
@@ -64,23 +96,43 @@
 
 **Doski is a minimalist Kanban plugin for Obsidian desktop.**
 
-Doski keeps everyday task planning simple and intuitive while giving you room to tailor each board to the way you work.
+Start with task names and three columns. Add checklists, colors, deadlines and assignees as you need them. Each board can follow its own workflow.
 
-For a personal to-do list, type a task name and press Enter. When managing several projects, give each board its own workflow, assign tasks and review upcoming deadlines in one place.
+[Русский](#doski) · [Custom board example](#3-tailor-the-board-to-a-project) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
 
-[Русский](#doski) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
+### From a personal checklist to multiple projects
 
-### A look at Doski
+#### 1. Jot down a few tasks
 
-**Kanban** shows where each task stands and who is responsible for it.
+The train tickets are booked. We still need to plan the lighthouse walk and book a guesthouse. To add another task, type a title and press Enter. Dates and tags are optional.
 
-![Kanban board for a field guide with checklists, owners and deadlines](images/board.png)
+![A light Kanban board with six tasks for a seaside trip in To do, In progress and Done](images/en/simple.png)
 
-**Gantt** places the same tasks on a timeline. Drag a bar to move a task or drag one edge to adjust its start or due date.
+#### 2. Break down a task
 
-![Gantt view of the same field guide tasks for April](images/gantt.png)
+In **List** view, we can see that two steps of "Plan the lighthouse walk" are complete. Max still needs to check the tide times. The panel on the right shows a reminder and a comment about the last bus.
 
-Both screenshots use the plugin's view code in a browser demo with fictional tasks and stand-in icons. Obsidian themes and icons may look different.
+![List view with the route checklist and the selected task's details on the right](images/en/list.png)
+
+#### 3. Tailor the board to a project
+
+Back from the trip, we're making a coastal guide. We added an "In review" column, chose colors for columns and tags, and assigned tasks to Anna and Max. To show artwork on a card, attach an image and turn off **Compact cards**.
+
+![Coastal guide board with illustrated covers, colored tags, assignees and a trail map progress bar](images/en/studio.png)
+
+#### 4. See deadlines across boards
+
+**By date** brings the guide, photography and podcast tasks together. To recreate the third column, click **Add column**, name it "In 2-3 days" and set the period to end in 3 days. Hide empty columns and click the star to open this view at startup.
+
+![Three projects grouped by Today, Tomorrow and In 2-3 days, with a recurring weekday task](images/en/dates.png)
+
+#### 5. Schedule a month of work
+
+In **Gantt**, the page layout starts on April 23, the day the seabird atlas is due. If the artwork runs late, drag the layout bar to move the task or drag one edge to adjust a single date.
+
+![April timeline for the guide from the first walk to sending the files to print on April 30](images/en/gantt.png)
+
+*These screenshots use Doski's view code in a browser demo with fictional tasks. Icons and styling may differ in Obsidian.*
 
 ### Features
 
@@ -102,7 +154,20 @@ Both screenshots use the plugin's view code in a browser demo with fictional tas
 
 ### Installation
 
-Use the [latest release](https://github.com/TroyDiFlex/Doski/releases/latest). Place `main.js`, `manifest.json` and `styles.css` together in `<vault>/.obsidian/plugins/doski/` (adjust for a custom configuration folder). Reload Obsidian and enable Doski under **Settings → Community plugins**. Desktop only. Uses English by default and Russian when Obsidian is set to Russian. Your own board and column names stay as written.
+Once Doski is listed in the [Obsidian community directory](https://obsidian.md/help/community-plugins), open **Settings → Community plugins → Browse**, find **Doski**, then select **Install → Enable**.
+
+For now, you can install Doski manually from GitHub.
+
+<details>
+<summary>Install manually from GitHub</summary>
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/TroyDiFlex/Doski/releases/latest).
+2. Place them together in `<vault>/.obsidian/plugins/doski/`. Adjust the path if you use a custom configuration folder.
+3. Reload Obsidian and enable Doski under **Settings → Community plugins**.
+
+</details>
+
+Doski uses English by default and Russian when Obsidian is set to Russian. Your own board and column names stay as written.
 
 ### Quick start
 

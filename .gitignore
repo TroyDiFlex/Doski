@@ -9,8 +9,14 @@
 !/README.ru.md
 !/images/
 /images/*
-!/images/board.png
-!/images/gantt.png
+!/images/ru/
+!/images/en/
+/images/*/*
+!/images/*/simple.png
+!/images/*/list.png
+!/images/*/studio.png
+!/images/*/dates.png
+!/images/*/gantt.png
 !/tests/
 /tests/*
 !/tests/check.cjs
