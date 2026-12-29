@@ -383,9 +383,10 @@ class Store {
       (db.changes??=[]).push({id:uid(),at:clock(),undoId,repeatAction,parts});
     }
     const tmp=this.file+'.'+uid()+'.tmp';
+    const text=JSON.stringify(db,null,2)+'\n';
+    const fd=fs.openSync(tmp,'wx');
     try{
-      const text=JSON.stringify(db,null,2)+'\n';
-      fs.writeFileSync(tmp,text,{flag:'wx'});
+      try{fs.writeFileSync(fd,text)}finally{fs.closeSync(fd)}
       assert(raw===this.read(),localized("Файл изменился при сохранении. Повторите действие.","The file changed while saving. Try again."));
       fs.renameSync(tmp,this.file);
       this.raw=text;this.db=db;
@@ -958,6 +959,12 @@ function datePicker(parent, value, isAlarm, apply, onlyDay=false) {
 
 class Dialog extends Modal {
   constructor(plugin,name,build){super(plugin.app);this.plugin=plugin;this.name=name;this.build=build}
+  discard(){if(!this.saving)super.close()}
+  close(){
+    if(this.saving)return;
+    if(this.saveOnClose?.())return;
+    super.close();
+  }
   onClose(){dismiss(this.modalEl)}
   onOpen(){
     this.modalEl.classList.add('bb-modal');this.setTitle(this.name);
@@ -968,15 +975,22 @@ class Dialog extends Modal {
     const actions=div(form,'bb-actions');
     const remove=spec.remove&&button(actions,localized("Удалить","Delete"),()=>confirmDelete(this,spec),'bb-danger','trash-2');
     div(actions,'bb-spacer');
-    if(!spec.info)button(actions,localized("Отмена","Cancel"),()=>this.close());
+    if(!spec.info)button(actions,localized("Отмена","Cancel"),()=>this.discard());
     const submit=button(actions,spec.ok||localized("Сохранить","Save"),null,'bb-primary');
     submit.type='submit';
+    this.saveOnClose=()=>{
+      if(!spec.autoSave?.())return false;
+      form.requestSubmit(submit);
+      return true;
+    };
     let duplicate;
     form.onsubmit=async ev=>{
       ev.preventDefault();if(submit.disabled)return;
       submit.disabled=true;if(remove)remove.disabled=true;if(duplicate)duplicate.disabled=true;
-      try{await spec.save(!!duplicate&&ev.submitter===duplicate);this.close()}
+      this.saving=true;form.inert=true;
+      try{await spec.save(!!duplicate&&ev.submitter===duplicate);super.close()}
       catch(e){
+        this.saving=false;form.inert=false;
         if(e.conflict&&spec.allowCopy&&!duplicate){
           duplicate=button(actions,localized("Сохранить копию","Save a copy"),null,'','copy');duplicate.type='submit';
         }
@@ -991,7 +1005,7 @@ class Dialog extends Modal {
 function confirmDelete(parent,spec){
   new Dialog(parent.plugin,localized("Удалить?","Delete?"),form=>{
     div(form,'bb-hint',spec.question);
-    return {ok:localized("Удалить","Delete"),save:()=>{spec.remove();parent.close()}};
+    return {ok:localized("Удалить","Delete"),save:async()=>{await spec.remove();parent.discard()}};
   }).open();
 }
 
@@ -1334,7 +1348,7 @@ function commentsField(form,t){
       div(entry,'',c.text);
     });
   }
-  render();return {draft,collect:()=>{add();return entries}};
+  render();return {draft,entries,collect:()=>{add();return entries}};
 }
 function stepCount(steps){
   return steps.filter(s=>s.done).length+'/'+steps.length;
@@ -1408,7 +1422,6 @@ function descriptionField(main,toolbar,value){
   return note;
 }
 function stepsField(parent,t){
-  // До нажатия «Сохранить» изменения живут только в этом окне.
   const steps=(t.steps||[]).map(s=>({...s}));
   const box=div(parent,'bb-steps-editor'), list=div(box,'bb-step-list');
   const addLine=div(box,'bb-step-entry bb-step-add');
@@ -1455,7 +1468,7 @@ function stepsField(parent,t){
     });
   }
   paint();
-  return {draft,collect:()=>{
+  return {draft,steps,collect:()=>{
     if(draft.value.trim())add();
     assert(steps.every(s=>s.title.trim()),localized("Укажите название этапа или удалите пустую строку.","Enter a step name or remove the empty row."));
     return steps.map(s=>({...s,title:s.title.trim()}));
@@ -1554,7 +1567,12 @@ function editTask(plugin,view,b,original=null,quick=null,focus=''){
       if(t.alarm)div(side,'bb-hint',localized("Напоминание сработает при открытом Obsidian.","Reminders only work while Obsidian is open."));
     }
     properties();
+    // Reading the draft must not submit a pending comment or step.
+    const snapshot=()=>JSON.stringify([t,title.value,note.value,edits,files,steps.steps,
+      steps.draft.value,comments.entries,comments.draft.value]);
+    const initial=snapshot();
     return {wide:true,focus:focus==='steps'?steps.draft:focus==='comments'?comments.draft:focus==='note'?note:title,
+      autoSave:()=>plugin.autoSave&&(snapshot()!==initial||(!original&&!!title.value.trim())),
       question:localized("Удалить «","Delete “")+t.title+localized("»? ","”? ")+(t.repeat?localized("Будущие повторы прекратятся. ","Future occurrences will stop. "):'')+localized("История выполнения и файлы останутся.","Completion history and files will be kept."),
       remove:original?()=>plugin.change(db=>{ensureCurrent(db,original);db.tasks=db.tasks.filter(x=>x.id!==original.id)}):null,
       allowCopy:true,save:async asCopy=>{
@@ -2102,6 +2120,7 @@ function boardGesture(view,handle,down,kind,item){
       const r=bounds.get(slot.dataset.lane);
       slot.hidden=!!r&&r.top<frame.bottom-36&&r.bottom>frame.top+36&&r.left<frame.right-56&&r.right>frame.left+56;
     }
+    dock.classList.toggle('bb-has-targets',!!dock.querySelector('.bb-drop-target:not([hidden])'));
     root.classList.add('bb-moving');
   }
   root.classList.add('bb-transferring');source.classList.add('bb-origin');
@@ -2884,6 +2903,12 @@ class BoardView extends ItemView {
       option(localized("Люди и теги","People and tags"),'users',()=>directoryDialog(p));
       option(localized("Расписание и отпуск","Schedule and vacation"),'calendar-days',()=>scheduleDialog(p));
       option(localized("История","History"),'history',()=>new History(this).open());
+      const autosave=option(localized("Сохранять при закрытии","Autosave on close"),'save',()=>{
+        p.app.saveLocalStorage(TYPE+'-autosave',!p.autoSave);
+        p.autoSave=!p.autoSave;
+      },p.autoSave);
+      autosave.setAttribute('role','menuitemcheckbox');
+      autosave.setAttribute('aria-checked',String(p.autoSave));
       option(localized("Компактные карточки","Compact cards"),'list',()=>{this.compact=!this.compact;this.savePrefs();this.draw()},this.compact);
       if(this.mode==='board'&&this.activeBoard){
         option(localized("Настроить доску","Board settings"),'settings-2',()=>structure(p,this,this.activeBoard));
@@ -2953,7 +2978,7 @@ class BoardView extends ItemView {
     if(this.mode!=='day'&&this.layout!=='gantt'){
       const toggle=button(sub,this.fold?localized("Показать пустые","Show empty"):localized("Скрыть пустые","Hide empty"),()=>{this.fold=!this.fold;this.savePrefs();this.draw()},'bb-minor bb-fold',this.fold?'unfold-horizontal':'fold-horizontal');
       toggle.hidden=true;
-      pressed(button(sub,localized("Пустые в конец","Empty last"),()=>{
+      if(!this.fold)pressed(button(sub,localized("Пустые в конец","Empty last"),()=>{
         this.options.last=!this.emptyLast;this.savePrefs();this.draw();
       },'bb-minor bb-empty-last',this.emptyLast?'check-square':'square',localized("Пустые колонки в конец","Move empty columns to the end")),this.emptyLast);
 
@@ -3377,6 +3402,7 @@ class BoardView extends ItemView {
     if(t.plan===day(clock()))button(chips,localized("Мой день","My day"),()=>this.plan(t),'bb-routine','sun',localized("Убрать из плана на сегодня","Remove from today's plan"));
     taskPeople(chips,t);
     if(t.steps?.length){
+      card.classList.add('bb-has-steps');
       this.stepList(card,t);
       const track=div(card,'bb-step-track'),n=t.steps.filter(s=>s.done).length;
       hint(track,localized("Выполнено этапов · ","Steps completed · ")+stepCount(t.steps));
@@ -3424,6 +3450,7 @@ module.exports=class DoskiPlugin extends Plugin {
   async onload(){
     const root=this.app.vault.adapter.getBasePath();
     this.periods=readPeriods(this.app);
+    this.autoSave=this.app.loadLocalStorage?.(TYPE+'-autosave')!==false;
     const name=this.app.loadLocalStorage?.(profileKey);
     this.profile=validProfile(name)?cleanName(name):defaultProfile;
     this.store=new Store(root);

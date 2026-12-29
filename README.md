@@ -56,6 +56,7 @@
 
 | Что хочется изменить | Как это сделать |
 | --- | --- |
+| Сохранять правки при закрытии карточки | В **Параметрах** включено **Сохранять при закрытии**. Нажмите Enter, чтобы добавить этап, затем закройте карточку крестиком или Esc. **Отмена** сбрасывает правки. |
 | Видеть свой порядок работы | Добавьте колонки, назовите их по этапам проекта и выберите цвета. |
 | Поместить на экран больше задач | Включите **Компактные карточки** в параметрах доски. |
 | Начинать день с ближайших сроков | Откройте **По срокам** и нажмите звёздочку, чтобы закрепить этот вид при запуске. |
@@ -86,6 +87,8 @@
 3. Откройте карточку и добавьте два шага, например "Проверить текст" и "Согласовать обложку". Отметьте первый шаг, чтобы увидеть прогресс на доске.
 
 ## Данные и конфиденциальность
+
+С версии 3.1.0 файлы релиза можно проверить без сборки. Сравните SHA-256 каждого файла с суммой в [релизе](https://github.com/TroyDiFlex/Doski/releases) или проверьте происхождение через GitHub CLI командой `gh attestation verify main.js --repo TroyDiFlex/Doski`. Повторите для `manifest.json` и `styles.css`. Проверка подтверждает связь с исходным кодом. Для поиска вредоносных программ используйте антивирус.
 
 - В корне хранилища находятся файл `Doski.json` с задачами, комментариями, расписанием и историей и папка `Doski attachments/` с копиями вложений. Сохраняйте их вместе. При удалении плагина они остаются. В истории могут храниться прежние значения.
 - Плагин обращается к файлам через Node.js, проверяет изменения перед записью и заменяет файл через временную копию. Пока плагин включён, он следит за файлом даже при закрытой вкладке, обновляет повторы и отметки об уведомлениях. Не редактируйте доску одновременно на разных устройствах. Автоматического объединения правок нет.
@@ -155,6 +158,7 @@ In **Gantt**, the page layout starts on April 23, the day the seabird atlas is d
 
 | Goal | How to set it up |
 | --- | --- |
+| Save edits when closing a task | **Settings → Autosave on close** is on by default. Press Enter to add a step, then close with × or Esc. **Cancel** discards edits. |
 | Match your workflow | Add columns, name them after your project stages and choose their colors. |
 | Fit more tasks on screen | Enable **Compact cards** in board settings. |
 | Start with upcoming deadlines | Open **By date** and click the star to open this view at startup. |
@@ -186,6 +190,8 @@ Doski uses English by default and Russian when Obsidian is set to Russian. Your 
 4. Open the card and add two steps, such as "Check the text" and "Approve the cover". Complete the first step to see progress on the board.
 
 ### Storage and privacy
+
+Starting with 3.1.0, compare each file's SHA-256 with the [release notes](https://github.com/TroyDiFlex/Doski/releases) or check its provenance with GitHub CLI using `gh attestation verify main.js --repo TroyDiFlex/Doski`. Repeat for `manifest.json` and `styles.css`. This verifies origin. Use an antivirus scanner for malware checks.
 
 - Boards, tasks, comments, schedules and change history live in `Doski.json` at the vault root. Imported files are copied to `Doski attachments/`. Back up both together. Removing the plugin leaves these files in place. History can retain previous values.
 - The plugin uses Node.js file access for local reads, conflict checks and temporary-file replacement. It watches the boards file while enabled, including when the view is closed. Recurring tasks and reminder flags can update in the background. Avoid simultaneous edits on different devices. There is no automatic merge.

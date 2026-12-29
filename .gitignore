@@ -20,3 +20,7 @@
 !/tests/
 /tests/*
 !/tests/check.cjs
+!/tests/close.cjs
+!/.github/
+!/.github/workflows/
+!/.github/workflows/release.yml

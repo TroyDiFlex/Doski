@@ -536,7 +536,7 @@
 }
 
 .bb-root .bb-drops { display: none; }
-.bb-root.bb-moving .bb-drops:has(> :not([hidden])) {
+.bb-root.bb-moving .bb-drops.bb-has-targets {
   position: absolute; z-index: 2; right: var(--bb-pad); bottom: 12px; left: var(--bb-pad); max-height: 45%; overflow: auto;
   display: flex; gap: 8px; flex-wrap: wrap; padding: 8px; background: var(--bb-paper);
   border-radius: 12px; border: 1px solid var(--bb-rule); box-shadow: 0 5px 22px #080a1820;
@@ -546,7 +546,7 @@
   position: fixed; inset: 0 auto auto 0; z-index: 2147483646; pointer-events: none;
   transform-origin: top left; will-change: transform; opacity: .85; --bb-width: 100%; margin: 0; padding: 0;
 }
-.bb-root.bb-flight * { pointer-events: none !important; transition: none !important; animation: none !important; }
+body > .bb-root.bb-flight[inert][aria-hidden=true] * { pointer-events: none; transition: none; animation: none; }
 .bb-root.bb-list-copy { container: bb-feed / inline-size; }
 .bb-root .bb-move-hint {
   position: absolute; z-index: 8; pointer-events: none; padding: 5px 10px; max-width: min(90%,340px);
@@ -558,7 +558,7 @@
   width: 100%; margin: 0; opacity: 1; box-shadow: 0 15px 36px #0004,0 3px 9px #0003,0 0 0 1px var(--bb-ring);
 }
 .bb-root.bb-flight .bb-head { position: relative; }
-.bb-root.bb-transferring,.bb-root.bb-transferring * { cursor: grabbing !important; }
+.view-content.bb-root.bb-transferring,.view-content.bb-root.bb-transferring * { cursor: grabbing; }
 .bb-root.bb-transferring .bb-origin {
   background: color-mix(in srgb,var(--bb-action) 5%,var(--bb-bg)); box-shadow: none;
   outline: 1px dashed color-mix(in srgb,var(--bb-active) 40%,transparent); outline-offset: -1px;
@@ -654,7 +654,7 @@
 .bb-root .bb-meta svg { width: 14px; height: 14px; }
 .bb-root .bb-meta button:is(:hover,[aria-expanded=true]) { color: var(--bb-accent); background: var(--bb-wash); }
 .bb-root .bb-card-tools { display: flex; gap: 1px; }
-.bb-root .bb-card:has(.bb-steps) .bb-card-tools { opacity: 0; transition: opacity .14s; }
+.bb-root .bb-card.bb-has-steps .bb-card-tools { opacity: 0; transition: opacity .14s; }
 .bb-root .bb-card:is(:hover,:focus-within) .bb-card-tools { opacity: 1; }
 .bb-root .bb-meta button.bb-step-total { padding-inline: 2px 6px; color: var(--bb-muted); }
 .bb-root.bb-compact .bb-card { padding: 9px 11px 6px; }
@@ -950,7 +950,8 @@
   .bb-root .bb-agenda[open] > .bb-agenda-item { animation: bb-in .16s var(--bb-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.bb-root,.bb-modal,.bb-pop) * { transition: none !important; animation: none !important; }
+  :is(.view-content.bb-root,.modal.bb-modal,.bb-pop) :is(button,input,textarea,.bb-lane,.bb-card,.bb-card-tools,summary > span:last-child),
+  .bb-root .bb-card.bb-has-steps .bb-card-tools { transition: none; }
   .bb-root .bb-card:hover, :is(.bb-root,.bb-modal,.bb-pop) button:active:not(:disabled) { transform: none; }
 }
 
