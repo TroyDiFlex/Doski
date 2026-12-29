@@ -1,6 +1,6 @@
 'use strict';
 // Дни без времени не имеют часового пояса. Часы и напоминания локальные.
-const { Plugin, ItemView, Modal, Notice, setIcon, getLanguage, moment } = require('obsidian');
+const { Plugin, ItemView, Modal, Menu, Notice, setIcon, getLanguage, moment } = require('obsidian');
 // Obsidian reloads the app when its language changes. Older versions expose the locale via Moment.
 const uiLanguage=/^ru(?:[-_]|$)/i.test(getLanguage?.() || moment?.locale?.() || '')?'ru':'en';
 const localized=(ru,en)=>uiLanguage==='ru'?ru:en;
@@ -965,11 +965,12 @@ class Dialog extends Modal {
     if(this.saveOnClose?.())return;
     super.close();
   }
-  onClose(){dismiss(this.modalEl)}
+  onClose(){this.dispose?.();dismiss(this.modalEl)}
   onOpen(){
     this.modalEl.classList.add('bb-modal');this.setTitle(this.name);
     const form=el(this.contentEl,'form','bb-form');
     const spec=this.build(form);
+    this.dispose=spec.dispose;
     if(spec.wide)this.modalEl.classList.add('bb-wide');
     const error=div(form,'bb-error');error.setAttribute('role','alert');
     const actions=div(form,'bb-actions');
@@ -1155,27 +1156,101 @@ function structure(plugin,view,b,lane,isLane=false){
   }).open();
 }
 
+const imageFile=name=>/\.(png|webp|jpe?g|gif)$/i.test(name);
+function savedImageURL(plugin,file){
+  try{
+    if(fs.existsSync(plugin.store.attachment(file)))return plugin.app.vault.adapter.getResourcePath(file);
+  }catch{/* Keep the file link usable even if the preview is unavailable. */}
+  return '';
+}
+async function copyImage(plugin,file,doc){
+  try{
+    const full=typeof file==='string'?plugin.store.attachment(file):null;
+    let copied=false;
+    try{
+      const {clipboard,nativeImage}=require('electron');
+      const image=full?nativeImage.createFromPath(full):nativeImage.createFromBuffer(Buffer.from(await file.arrayBuffer()));
+      if(!image.isEmpty()){clipboard.writeImage(image);copied=true}
+    }catch{/* Some renderer versions only expose the web clipboard. */}
+    if(!copied){
+      // Decode the original file locally when Electron cannot read its format.
+      const win=doc.defaultView;
+      const bitmap=await win.createImageBitmap(full?new Blob([await fs.promises.readFile(full)]):file);
+      try{
+        const canvas=doc.createElement('canvas');
+        canvas.width=bitmap.width;canvas.height=bitmap.height;
+        canvas.getContext('2d').drawImage(bitmap,0,0);
+        const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!png)throw Error();
+        await win.navigator.clipboard.write([new win.ClipboardItem({'image/png':png})]);
+      }finally{bitmap.close()}
+    }
+    new Notice(localized("Изображение скопировано","Image copied"));
+  }catch{new Notice(localized("Не удалось скопировать изображение","Could not copy image"))}
+}
+function imageMenu(image,plugin,file){
+  image.oncontextmenu=e=>{
+    e.preventDefault();e.stopPropagation();
+    const menu=new Menu();
+    menu.addItem(item=>item.setTitle(localized("Копировать изображение","Copy image")).setIcon('copy')
+      .onClick(()=>copyImage(plugin,file,image.ownerDocument)));
+    menu.showAtMouseEvent(e);
+  };
+}
+function enlargeImage(plugin,src,name,file){
+  const modal=new Modal(plugin.app);
+  modal.modalEl.classList.add('bb-modal','bb-image-viewer');
+  modal.setTitle(name);
+  const image=el(modal.contentEl,'img','bb-image-full');
+  image.alt=name;image.src=src;
+  imageMenu(image,plugin,file);
+  image.onclick=()=>modal.close();
+  modal.open();
+}
 function filesField(plugin,form,t){
   const wrap=div(form,'bb-files');
   const list=div(wrap,'');
   const files=[...t.files];
+  const urls=new Set();
+  const dispose=()=>{
+    for(const url of urls)URL.revokeObjectURL(url);
+    urls.clear();
+  };
   const picker=input(wrap,'','','file');picker.hidden=true;picker.multiple=true;
   const render=()=>{
+    dispose();
     list.replaceChildren();
     files.forEach((f,i)=>{
       const row=div(list,'bb-file');
       const name=typeof f==='string'?f.slice(ATT.length+1).replace(/^[a-f0-9-]{36}-/i,''):f.name;
+      let src;
+      if(imageFile(name)){
+        if(typeof f==='string')src=savedImageURL(plugin,f);
+        else{
+          try{src=URL.createObjectURL(f);urls.add(src)}
+          catch{/* The file can still be saved without a preview. */}
+        }
+      }
+      const enlarge=()=>enlargeImage(plugin,src,name,f);
       if(typeof f==='string')button(row,name,async()=>{
         try{
+          if(src)return enlarge();
           const full=plugin.store.attachment(f);
           assert(fs.existsSync(full),localized("Вложение отсутствует в папке «Doski attachments».","Attachment missing from the Doski attachments folder."));
           const item=plugin.app.vault.getAbstractFileByPath(f);
           if(item&&/\.(png|jpg|jpeg|gif|webp|pdf|mp4|webm|mp3|wav|ogg)$/i.test(f))await plugin.app.workspace.getLeaf('tab').openFile(item);
           else require('electron').shell.showItemInFolder(full);
         }catch(e){new Notice(fileMessage(e))}
-      },'bb-link','paperclip',localized("Открыть или показать в папке","Open or show in folder"));
+      },'bb-link','paperclip',src?localized("Открыть изображение","Open image"):localized("Открыть или показать в папке","Open or show in folder"));
       else span(row,'bb-hint',name);
       tool(row,'x',localized("Открепить без удаления файла","Detach without deleting the file"),()=>{files.splice(i,1);render()});
+      if(!src)return;
+      const preview=button(list,'',enlarge,'bb-preview-button','',localized("Увеличить · ","Enlarge · ")+name);
+      const image=el(preview,'img','bb-file-preview');
+      imageMenu(image,plugin,f);
+      image.alt=name;image.draggable=false;image.loading='lazy';
+      image.onerror=()=>{preview.remove();src=''};
+      image.src=src;
     });
   };
   button(wrap,localized("Прикрепить файл","Attach file"),()=>picker.click(),'','paperclip');
@@ -1185,7 +1260,7 @@ function filesField(plugin,form,t){
   wrap.ondragleave=()=>wrap.classList.remove('is-target');
   wrap.ondrop=e=>{e.preventDefault();e.stopPropagation();wrap.classList.remove('is-target');files.push(...e.dataTransfer.files);render()};
   render();
-  return files;
+  return {files,dispose};
 }
 
 
@@ -1507,7 +1582,7 @@ function editTask(plugin,view,b,original=null,quick=null,focus=''){
     }
     fillTags();
     titleRow(main,localized("Вложения","Attachments"),'paperclip');
-    const files=filesField(plugin,main,t);
+    const {files,dispose}=filesField(plugin,main,t);
     titleRow(main,localized("Комментарии","Comments"),'message-square');
     const comments=commentsField(main,t);
     const entries=(db.history||[]).filter(x=>x.id===t.id);
@@ -1571,7 +1646,7 @@ function editTask(plugin,view,b,original=null,quick=null,focus=''){
     const snapshot=()=>JSON.stringify([t,title.value,note.value,edits,files,steps.steps,
       steps.draft.value,comments.entries,comments.draft.value]);
     const initial=snapshot();
-    return {wide:true,focus:focus==='steps'?steps.draft:focus==='comments'?comments.draft:focus==='note'?note:title,
+    return {wide:true,dispose,focus:focus==='steps'?steps.draft:focus==='comments'?comments.draft:focus==='note'?note:title,
       autoSave:()=>plugin.autoSave&&(snapshot()!==initial||(!original&&!!title.value.trim())),
       question:localized("Удалить «","Delete “")+t.title+localized("»? ","”? ")+(t.repeat?localized("Будущие повторы прекратятся. ","Future occurrences will stop. "):'')+localized("История выполнения и файлы останутся.","Completion history and files will be kept."),
       remove:original?()=>plugin.change(db=>{ensureCurrent(db,original);db.tasks=db.tasks.filter(x=>x.id!==original.id)}):null,
@@ -2652,6 +2727,7 @@ class BoardView extends ItemView {
     this.mine=false;
     this.railHidden=!!prefs.railHidden;this.boardQuery='';this.expandedSteps=new Set();
     this.compact=!!prefs.compact;this.openNotes=new Set();this.folds=new Map();this.drafts=new Map();
+    this.showImages=prefs.showImages!==false;
     this.clearFilter(false);
   }
   get draftKey(){return this.mode==='board'?'board:'+this.boardId:this.mode==='day'?'day':this.by==='dates'?'dates:'+this.dateField:this.by}
@@ -2674,7 +2750,7 @@ class BoardView extends ItemView {
   getIcon(){return 'columns-3'}
   savePrefs(){
     this.plugin.app.saveLocalStorage?.(prefKey,{home:this.home,board:this.boardId,orders:this.orders,
-      visibility:this.visibility,compact:this.compact,railHidden:this.railHidden});
+      visibility:this.visibility,compact:this.compact,showImages:this.showImages,railHidden:this.railHidden});
   }
   async onOpen(){
     this.contentEl.classList.add('bb-root');this.draw(true);
@@ -2910,6 +2986,11 @@ class BoardView extends ItemView {
       autosave.setAttribute('role','menuitemcheckbox');
       autosave.setAttribute('aria-checked',String(p.autoSave));
       option(localized("Компактные карточки","Compact cards"),'list',()=>{this.compact=!this.compact;this.savePrefs();this.draw()},this.compact);
+      const images=option(localized("Показывать изображения на карточках","Show images on cards"),'image',()=>{
+        this.showImages=!this.showImages;this.savePrefs();this.draw();
+      },this.showImages);
+      images.setAttribute('role','menuitemcheckbox');
+      images.setAttribute('aria-checked',String(this.showImages));
       if(this.mode==='board'&&this.activeBoard){
         option(localized("Настроить доску","Board settings"),'settings-2',()=>structure(p,this,this.activeBoard));
         option(localized("Добавить колонку","Add column"),'list-plus',()=>structure(p,this,this.activeBoard,null,true));
@@ -3350,17 +3431,17 @@ class BoardView extends ItemView {
     const open=focus=>editTask(p,this,b,t,null,focus);
     card.onclick=()=>open();
     card.onkeydown=e=>{if(e.target===card&&['Enter',' '].includes(e.key)){e.preventDefault();card.click()}};
-    if(!this.compact){
-      const imagePath=t.files.find(f=>/\.(png|webp|jpe?g)$/i.test(f));
-      if(imagePath&&p.app.vault.adapter.getResourcePath){
-        try{
-          if(fs.existsSync(p.store.attachment(imagePath))){
-            const cover=el(card,'img','bb-cover');
-            cover.loading='lazy';cover.draggable=false;cover.alt=localized("Вложение","Attachment");
-            cover.onerror=()=>cover.remove();
-            cover.src=p.app.vault.adapter.getResourcePath(imagePath);
-          }
-        }catch{/* Недоступное вложение не должно блокировать карточку. */}
+    if(this.showImages){
+      for(const file of t.files){
+        if(!imageFile(file))continue;
+        const src=savedImageURL(p,file);
+        if(!src)continue;
+        const cover=el(card,'img','bb-cover');
+        imageMenu(cover,p,file);
+        cover.loading='lazy';cover.draggable=false;cover.alt=localized("Вложение","Attachment");
+        cover.onerror=()=>cover.remove();
+        cover.src=src;
+        break;
       }
     }
     if(t.color)tint(div(card,'bb-marker'),t.color);

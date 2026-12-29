@@ -20,7 +20,7 @@
 
 ### 2. Настроить доску под проект
 
-После поездки делаем путеводитель. Для редакции добавили колонку "На проверке", выбрали цвета колонок и тегов, распределили задачи между Аней и Максом. Чтобы показать иллюстрацию прямо на карточке, прикрепите изображение и выключите **Компактные карточки**.
+После поездки делаем путеводитель. Для редакции добавили колонку "На проверке", выбрали цвета колонок и тегов, распределили задачи между Аней и Максом. Первое прикреплённое изображение служит обложкой даже в компактном режиме. Обложки можно отключить в параметрах доски, сняв галочку **Показывать изображения на карточках**. В открытой задаче все изображения видны в разделе **Вложения**. Нажмите на изображение, чтобы увеличить его.
 
 ![Доска путеводителя с обложками, цветными тегами, исполнителями и прогрессом работы над картой](images/ru/studio.png)
 
@@ -59,6 +59,7 @@
 | Сохранять правки при закрытии карточки | В **Параметрах** включено **Сохранять при закрытии**. Нажмите Enter, чтобы добавить этап, затем закройте карточку крестиком или Esc. **Отмена** сбрасывает правки. |
 | Видеть свой порядок работы | Добавьте колонки, назовите их по этапам проекта и выберите цвета. |
 | Поместить на экран больше задач | Включите **Компактные карточки** в параметрах доски. |
+| Скопировать картинку | Нажмите правой кнопкой на обложку, предпросмотр или увеличенное изображение и выберите **Копировать изображение**. |
 | Начинать день с ближайших сроков | Откройте **По срокам** и нажмите звёздочку, чтобы закрепить этот вид при запуске. |
 | Учитывать выходные и отпуск | Задайте рабочие дни и отпуск. Для нужных задач выберите повтор **По рабочему графику**. |
 | Автоматически указывать своё имя в новых карточках | Заполните **Мой профиль**. Имя появится в поле **Постановщик**. |
@@ -93,7 +94,7 @@
 - В корне хранилища находятся файл `Doski.json` с задачами, комментариями, расписанием и историей и папка `Doski attachments/` с копиями вложений. Сохраняйте их вместе. При удалении плагина они остаются. В истории могут храниться прежние значения.
 - Плагин обращается к файлам через Node.js, проверяет изменения перед записью и заменяет файл через временную копию. Пока плагин включён, он следит за файлом даже при закрытой вкладке, обновляет повторы и отметки об уведомлениях. Не редактируйте доску одновременно на разных устройствах. Автоматического объединения правок нет.
 - Имя профиля и настройки вида хранятся локально на устройстве для каждого хранилища. Напоминания работают по местному времени при открытом Obsidian. Системные уведомления могут показывать названия четырёх задач.
-- Кнопки копирования помещают в буфер обмена описание задачи или путь к файлу досок. При вставке нескольких строк в поле этапов каждая строка становится отдельным шагом.
+- По вашей команде плагин копирует в буфер обмена описание задачи, путь к файлу досок или изображение в исходном разрешении. При вставке нескольких строк в поле этапов каждая строка становится отдельным шагом.
 - Плагин не обращается к сети, не собирает статистику, не требует оплаты и регистрации. "ИИ-агент" обозначает автора задачи. Отправки данных в ИИ нет. Сервисы синхронизации и резервного копирования могут копировать файлы хранилища.
 
 Лицензия [MIT](LICENSE). Плагин разработан TroyDiFlex с помощью OpenAI Codex. Сборка и установка зависимостей не нужны. Для проверки в Node.js 20+ выполните `node tests/check.cjs` из корня репозитория.
@@ -122,7 +123,7 @@ Click **⋯** in a column header to pick its color. To add a task, type a title 
 
 #### 2. Tailor the board to a project
 
-Back from the trip, we're making a coastal guide. We added an "In review" column, chose colors for columns and tags, and assigned tasks to Anna and Max. To show artwork on a card, attach an image and turn off **Compact cards**.
+Back from the trip, we're making a coastal guide. We added an "In review" column, chose colors for columns and tags, and assigned tasks to Anna and Max. The first attached image appears on the card, even in compact mode. To hide covers, turn off **Show images on cards** in board settings. Open a task to see all images under **Attachments**. Click an image to enlarge it.
 
 ![Coastal guide board with illustrated covers, colored tags, assignees and a trail map progress bar](images/en/studio.png)
 
@@ -161,6 +162,7 @@ In **Gantt**, the page layout starts on April 23, the day the seabird atlas is d
 | Save edits when closing a task | **Settings → Autosave on close** is on by default. Press Enter to add a step, then close with × or Esc. **Cancel** discards edits. |
 | Match your workflow | Add columns, name them after your project stages and choose their colors. |
 | Fit more tasks on screen | Enable **Compact cards** in board settings. |
+| Copy an image | Right-click a card cover, attachment preview or enlarged image and choose **Copy image**. |
 | Start with upcoming deadlines | Open **By date** and click the star to open this view at startup. |
 | Account for days off and vacations | Set your working days and vacations, then choose **Work schedule** for the tasks that follow it. |
 | Use your name on new tasks | Set your name in **My profile** to fill in the requester automatically. |
@@ -196,7 +198,7 @@ Starting with 3.1.0, compare each file's SHA-256 with the [release notes](https:
 - Boards, tasks, comments, schedules and change history live in `Doski.json` at the vault root. Imported files are copied to `Doski attachments/`. Back up both together. Removing the plugin leaves these files in place. History can retain previous values.
 - The plugin uses Node.js file access for local reads, conflict checks and temporary-file replacement. It watches the boards file while enabled, including when the view is closed. Recurring tasks and reminder flags can update in the background. Avoid simultaneous edits on different devices. There is no automatic merge.
 - Profile and view preferences are local to the device and vault. Reminders use local time and run while Obsidian is open. If system notifications are allowed, they can show up to four task titles.
-- The copy buttons put a task description or the path to your boards file on the clipboard. When you paste several lines into the steps field, each line becomes a separate step.
+- On request, the plugin copies a task description, the path to your boards file or a full-resolution image to the clipboard. When you paste several lines into the steps field, each line becomes a separate step.
 - No account, network requests, analytics or paid services. The AI assistant label is an optional task attribution. No data is sent to an AI service. Vault sync and third-party backup tools may copy your files.
 
 ### Development
