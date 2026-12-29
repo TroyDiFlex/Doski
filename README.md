@@ -4,7 +4,9 @@
 
 Начните с названий задач и трёх колонок. По мере необходимости добавляйте этапы, настраивайте цвета и сроки, назначайте исполнителей. Для каждой доски можно выбрать свой порядок работы.
 
-[English](#english) · [Пример настроенной доски](#2-настроить-доску-под-проект) · [Установка](#установка) · [Быстрый старт](#быстрый-старт) · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
+[English](#english) · [Пример настроенной доски](#2-настроить-доску-под-проект) · [Установка](#установка) · [Быстрый старт](#быстрый-старт)
+
+💬 **[Оставить отзыв или предложить идею](https://github.com/TroyDiFlex/Doski/discussions)** · [Сообщить об ошибке](https://github.com/TroyDiFlex/Doski/issues)
 
 ## От личных дел до нескольких проектов
 
@@ -101,7 +103,9 @@
 
 Start with task names and three columns. Add checklists, colors, deadlines and assignees as you need them. Each board can follow its own workflow.
 
-[Русский](#doski) · [Custom board example](#2-tailor-the-board-to-a-project) · [Installation](#installation) · [Quick start](#quick-start) · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
+[Русский](#doski) · [Custom board example](#2-tailor-the-board-to-a-project) · [Installation](#installation) · [Quick start](#quick-start)
+
+💬 **[Share feedback or suggest an idea](https://github.com/TroyDiFlex/Doski/discussions)** · [Report an issue](https://github.com/TroyDiFlex/Doski/issues)
 
 ### From a personal checklist to multiple projects
 
